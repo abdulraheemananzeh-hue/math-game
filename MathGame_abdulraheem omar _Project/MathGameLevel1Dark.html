@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AhmadAdnanProject</title>
+
+<style>
+ body {
+  font-family: 'Source Sans Pro', sans-serif;
+  margin: 0;
+  color: #FF4F58FF;
+  border-radius: 5px;
+  background-color: #2a2b2dff;
+  padding: 20px;
+}
+
+.main {
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 5px;
+  padding: 20px;
+}
+
+.inputForm {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.status {
+  text-align: center;
+  font-size: .85rem;
+}
+
+.boxes {
+  display: flex;
+  width: 100%;
+}
+
+.progress {
+  border: 1px solid #F0F6F7FF;
+  border-right: none;
+  position: relative;
+}
+
+.progress-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #FF4F58FF;
+  
+  transform: scaleX(0);
+  transform-origin: center left;
+  transition: transform .4s ease-out;
+  box-shadow:-1px 2px 90px 0px #FF4F58FF;
+}
+
+.box {
+  height: 40px;
+  border-right: 1px solid #F0F6F7FF;
+  flex: 1;
+  z-index: 2;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(42, 43, 45, .72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all .33s ease-out;
+  transform: scale(1.2);
+}
+
+.overlay-inner {
+  text-align: center;
+  max-width: 700px;
+}
+
+body.overlay-is-open .overlay,
+.overlay--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+body.overlay-is-open .main,
+.blurred {
+  filter: blur(4px);
+}
+
+@keyframes showError {
+  50% {
+    color: red;
+    transform: scale(1.2);
+  }
+
+  100% {
+    color: #FF4F58FF;
+    transform: scale(1);
+  }
+}
+
+.animate-wrong {
+  animation: .45s showError;
+}
+
+.qustion {
+  font-size: 5rem;
+  margin: 0;
+  text-align: center;
+}
+
+.end-message {
+  font-size: 5rem;
+  margin-top: 0;
+}
+
+.reset-button {
+  font-size: 1.2rem;
+  background-color: #FF4F58FF;
+  border: none;
+  color: #F0F6F7FF;
+  border-radius: 7px;
+  padding: 12px 20px;
+  display: inline-block;
+  outline: none;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background-color: #FF4F58FF;
+}
+
+.reset-button:focus {
+  background-color: #FF4F58FF;
+}
+
+h1{
+    color: #FF4F58FF;
+    position: relative;
+    text-align: center;
+    text-shadow: 6px 5px 20px #FF4F58FF;
+    margin-top: 10%;
+}
+
+input[type=text], select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 3px solid #5B84B1FF;
+    border-radius: 6px;
+    box-sizing: border-box;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    color: #2a2b2dff;
+    font-size: 17px;
+    resize: vertical;
+    background-color: #F2EDD7FF;
+    }
+    
+
+    button {
+    background-color: #FF4F58FF;
+    color: #F2EDD7FF;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 17px;
+    }
+    
+
+button:hover {
+      background-color: #2a2b2dff;
+      color: #F2EDD7FF;
+      box-shadow:0px 0px 6px #ff4f58ff ;
+      padding: 12px 23px;
+      font-size: 20px;
+}
+
+img {
+  position: fixed;
+    max-width: 22px;
+    max-height: 22px;
+    padding: 10px 10px;
+    margin-top: 3px;
+    margin-right: 25px;
+    background-color: #ff4f58ff;
+    box-shadow: 0px 0px 6px #ff4f58ff;
+    border-radius: 50%;
+    right: 0;
+ }
+
+ img:hover {
+  width: 20px;
+    box-shadow: 0px 0px 50px #ff4f58ff;
+}
+
+/*               Header                 */
+ 
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #2a2b2dff;
+}
+
+li {
+  float: left;
+}
+
+li a, .dropbtn {
+  display: inline-block;
+  color: #F2EDD7FF;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+  background-color: #ff4f58ff;
+  box-shadow: 0px 0px 12px #ff4f58ff;
+}
+
+li.dropdown {
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #2a2b2dff;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: #F2EDD7FF;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.dropdown-content a:hover {background-color:#ff4f58ff;}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+</style>
+   
+
+
+</head>
+
+<body class="Overlay-is-open">
+
+  <!--               Header                 -->
+
+
+  <header>
+    <ul>
+      <a href="MathGameLevel1Light.html"> <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhtbG5zOnN2Z2pzPSJodHRwOi8vc3ZnanMuY29tL3N2Z2pzIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeD0iMCIgeT0iMCIgdmlld0JveD0iMCAwIDkxMy4wNTkgOTEzLjA1OSIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyIDUxMiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgY2xhc3M9IiI+PGc+CjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+Cgk8cGF0aCBkPSJNNzg5LjU4MSw3NzcuNDg1YzYyLjczLTYyLjczLDEwMy42NTItMTM5LjAwMiwxMjIuNzg1LTIxOS40MDZjNS40NzktMjMuMDMxLTIyLjgyNi0zOC41OC0zOS41MjQtMjEuNzk5ICAgYy0wLjIwNSwwLjIwNy0wLjQxLDAuNDEyLTAuNjE1LDAuNjE3Yy0xMzkuNTcsMTM5LjU3LTM2Ny41MzEsMTM2Ljg3OS01MDMuNjkzLTguMDcyICAgYy0xMjguMzctMTM2LjY1OC0xMjYuNjg1LTM0OC44MTcsMy42NzMtNDgzLjU3OWMxLjY0NC0xLjY5OSwzLjMtMy4zNzgsNC45Ny01LjAzN2MxNi43NDQtMTYuNjM1LDEuMDk0LTQ0LjgxMS0yMS44NjktMzkuMzU0ICAgYy03OS42ODksMTguOTM4LTE1NS4zMjYsNTkuMjc2LTIxNy43NSwxMjEuMDM1Yy0xODIuNTE4LDE4MC41NzYtMTgzLjU0Niw0NzMuMzQ1LTIuMjQ1LDY1NS4xNCAgIEMzMTUuODIxLDk1OC4wMzIsNjA4Ljg4Myw5NTguMTgyLDc4OS41ODEsNzc3LjQ4NXoiIGZpbGw9IiMyYTJiMmQiIGRhdGEtb3JpZ2luYWw9IiMwMDAwMDAiIHN0eWxlPSIiIGNsYXNzPSIiPjwvcGF0aD4KPC9nPgo8ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8L2c+CjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjwvZz4KPGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPC9nPgo8ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8L2c+CjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjwvZz4KPGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPC9nPgo8ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8L2c+CjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjwvZz4KPGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPC9nPgo8ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8L2c+CjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjwvZz4KPGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPC9nPgo8ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8L2c+CjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjwvZz4KPGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPC9nPgo8L2c+PC9zdmc+" /></a>
+      <li class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">Game Level 1</a>
+        <div class="dropdown-content">
+          <a href="MathGameLevel1Light.html">Level 1</a>
+          <a href="MathGameLevel2Light.html">Level 2</a>
+        </div>
+      </li>
+    </ul>
+  </header>
+
+
+  
+  <!--        main          -->
+
+
+  <br><br>
+  <br><br>
+  <br><br>
+  <br><br>
+  
+  
+  
+  
+    <main>
+      <div class="main">
+  
+          <h1 class="qustion"></h1>
+      
+          <form action="" class="inputForm">
+      
+              <input type="text" class="inputText" autocomplete="off">
+              <button>Submit</button>
+      
+          </form>
+      
+          <h3 class="status">You need <span class="needdedPoint">10</span> more points, and are allowed to make <span class="allowedMistakes">2</span> more mistakes </h3>
+      </div>
+         
+      
+      <div class="progress">
+          <div class="boxes">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+          </div>
+          <div class="progress-inner"></div>
+        </div>
+      
+      </div>
+      
+      <div class="overlay">
+        <div class="overlay-inner">
+          <h1 class="end-message"></h1>
+          <h3>Your score is <span class="end-message2"></span>/10</h3>
+          <button class="reset-button">Start Over</button>
+        </div>
+      </div>
+  
+      
+    </main>
+
+
+
+    <script>
+        const qustionElement = document.querySelector(".qustion")
+        const inputForm = document.querySelector(".inputForm")
+        const inputText = document.querySelector(".inputText")
+        const needdedPoint = document.querySelector(".needdedPoint")
+        const allowedMistakes = document.querySelector(".allowedMistakes")
+        const progressBar = document.querySelector(".progress-inner")
+        const endMessage = document.querySelector(".end-message")
+        const endMessage2 = document.querySelector(".end-message2")
+        const resetButton = document.querySelector(".reset-button")
+
+        let state = {
+            score:0,
+            wrongAnswers:0
+        }
+
+        function UpdateQustion() {
+            state.currentQustion = MakeQustion()
+            qustionElement.innerHTML = 
+    
+            `
+            ${state.currentQustion.numberOne} 
+            ${state.currentQustion.oprator} 
+            ${state.currentQustion.numberTow}
+
+            ` 
+
+
+            inputText.value = ""
+            inputText.focus()
+        }// to display qustion and make new one
+
+        UpdateQustion()
+
+        function RandomNumber(max) {
+            return Math.floor(Math.random()*(max+1))
+        }// genrate random number
+
+        function MakeQustion() {
+            return {
+                numberOne: RandomNumber(20),
+                numberTow: RandomNumber(20),
+                oprator: [ "+" , "-" , "x" ,  ][RandomNumber(2)]
+            }
+        }// make qustion
+
+        inputForm.addEventListener("submit" , handleSubmit)
+
+        function handleSubmit(e) {
+            e.preventDefault()
+
+            let correctAnswer
+            const p = state.currentQustion
+
+            if (p.oprator == "+") correctAnswer = p.numberOne + p.numberTow
+
+            if (p.oprator == "-") correctAnswer = p.numberOne - p.numberTow
+
+            if (p.oprator == "x") correctAnswer = p.numberOne * p.numberTow
+
+            if (parseInt(inputText.value , 10) === correctAnswer) {
+                state.score++
+                needdedPoint.textContent = 10 - state.score
+                UpdateQustion()
+                renderProgressBar()
+            } else {
+                state.wrongAnswers++
+                allowedMistakes.textContent = 2 - state.wrongAnswers
+                qustionElement.classList.add("animate-wrong")
+                UpdateQustion()
+                setTimeout(() => qustionElement.classList.remove("animate-wrong"), 451)
+            }
+
+            checkLogic()
+        }
+
+        function checkLogic() {
+            // if you win
+            if (state.score === 10) {
+                endMessage.textContent = "You Wins"
+                endMessage2.textContent = "10"
+                document.body.classList.add("overlay-is-open")
+                setTimeout(() => resetButton.focus(), 331)
+            }
+            // if you Game Over
+            if (state.wrongAnswers === 3) {
+                endMessage.textContent = "Game Over"
+                endMessage2.textContent = state.score
+                document.body.classList.add("overlay-is-open")
+                setTimeout(() => resetButton.focus(), 331)
+            }
+        }
+
+        resetButton.addEventListener("click", resetGame)
+
+        function resetGame() {
+            document.body.classList.remove("overlay-is-open")
+            UpdateQustion()
+            state.score = 0
+            state.wrongAnswers = 0
+            needdedPoint.textContent = 10
+            allowedMistakes.textContent = 2
+            renderProgressBar()
+
+        }
+
+        function renderProgressBar() {
+  progressBar.style.transform = `scaleX(${state.score / 10})`
+}
+
+
+
+
+</script>
+
+  
+</body>
+</html>
